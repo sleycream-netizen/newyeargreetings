@@ -6,6 +6,7 @@
   <title>Happy New Year 2027</title>
   <meta property="og:title" content="A New Year greeting for you 🎆">
   <meta property="og:description" content="Tap to see your greeting.">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500&display=swap" rel="stylesheet">
   <style>
     body {
       margin: 0;
@@ -14,9 +15,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(#0d0a35, #3b1a6e);
-      color: white;
-      font-family: Georgia, serif;
+      background:
+        radial-gradient(circle at 15% 20%, #a8f0ea 0, transparent 45%),
+        radial-gradient(circle at 85% 80%, #9fe7f5 0, transparent 45%),
+        radial-gradient(circle at 80% 15%, #d9c6ff 0, transparent 50%),
+        linear-gradient(135deg, #d6fbf6, #e6d9ff);
+      color: #2f2257;
+      font-family: "Quicksand", sans-serif;
       text-align: center;
     }
     .card {
@@ -28,8 +33,10 @@
       animation: pop 1s ease-out;
     }
     h1 {
-      color: #ffd76a;
-      font-size: 42px;
+      color: #6a3fb5;
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: 58px;
       line-height: 1.2;
     }
     @keyframes pop {
@@ -49,7 +56,7 @@
   <script>
     const canvas = document.getElementById("sky");
     const ctx = canvas.getContext("2d");
-    const colors = ["#ffd76a", "#ff7ac8", "#7ff0d2", "#8ab4ff", "#ffffff"];
+    const colors = ["#8b5cf6", "#06b6d4", "#ec4899", "#14b8a6", "#f59e0b"];
     let rockets = [], sparks = [];
 
     function resize() {
