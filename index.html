@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027</title>
+  <meta property="og:title" content="A New Year greeting for you 🎆">
+  <meta property="og:description" content="Tap to see your greeting.">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(#0d0a35, #3b1a6e);
+      color: white;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+    .card {
+      position: relative;
+      padding: 24px;
+      max-width: 400px;
+      font-size: 20px;
+      line-height: 1.6;
+      animation: pop 1s ease-out;
+    }
+    h1 {
+      color: #ffd76a;
+      font-size: 42px;
+      line-height: 1.2;
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.5); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky" style="position:fixed;inset:0;pointer-events:none"></canvas>
+  <div class="card">
+    <h1>Happy New Year 2027!</h1>
+    <p>Dear family and friends,</p>
+    <p>Thank you for being part of my 2026. May 2027 bring you good health, peace and joy. God bless you!</p>
+    <p>From Ley</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+    const colors = ["#ffd76a", "#ff7ac8", "#7ff0d2", "#8ab4ff", "#ffffff"];
+    let rockets = [], sparks = [];
+
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    function launch() {
+      rockets.push({
+        x: canvas.width * (0.1 + Math.random() * 0.8),
+        y: canvas.height,
+        top: canvas.height * (0.1 + Math.random() * 0.4),
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    function explode(r) {
+      for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5;
+        sparks.push({
+          x: r.x, y: r.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1, color: r.color
+        });
+      }
+    }
+
+    function dot(x, y, color, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function animate() {
+      // fade old frames so the sparks leave trails
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,0.2)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = "source-over";
+
+      rockets = rockets.filter(r => {
+        r.y -= 9;
+        dot(r.x, r.y, r.color, 1);
+        if (r.y > r.top) return true;
+        explode(r);
+        return false;
+      });
+
+      sparks = sparks.filter(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.97;
+        p.vy = p.vy * 0.97 + 0.05;
+        p.life -= 0.012;
+        if (p.life <= 0) return false;
+        dot(p.x, p.y, p.color, p.life);
+        return true;
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    launch();
+    setInterval(launch, 700);
+    animate();
+  </script>
+</body>
+</html>
